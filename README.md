@@ -1,5 +1,7 @@
 # Volta Grid — Isometric Data Center (Three.js)
 
+**Live Demo:** [volta-grid.vercel.app](https://volta-grid.vercel.app)
+
 An immersive, light-theme **isometric** WebGL experience: a scroll journey that travels the power network, and **click-to-dive** — click any node and the camera zooms into it while an info panel slides in (like NRG's clickable hotspots → "Control Room").
 
 ## Files
