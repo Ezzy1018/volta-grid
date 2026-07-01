@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Volta Grid — an immersive isometric data center power network. Scroll to travel 5 districts from site to live load, or click any node to dive in." />
+<title>Volta Grid — Build Your Data Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+
+  <!-- Preloader -->
+  <div id="loader">
+    <div class="loader__brand">VOLTA<span>GRID</span></div>
+    <div class="loader__pct"><span id="loaderPct">0</span><i>%</i></div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+    <button id="enterBtn" class="loader__enter">Enter</button>
+  </div>
+
+  <!-- Nav -->
+  <nav id="nav">
+    <a class="nav__logo" href="#">VOLTA<span>GRID</span></a>
+    <div class="nav__mid">Build Your Data Center</div>
+    <button class="nav__cta" id="navCta">Get in Touch</button>
+  </nav>
+
+  <!-- Fixed WebGL canvas -->
+  <canvas id="webgl"></canvas>
+
+  <!-- SVG leader lines -->
+  <svg id="leaders" aria-hidden="true"></svg>
+  <!-- HTML annotation labels (generated in JS) -->
+  <div id="labels"></div>
+
+  <!-- Hero caption (scroll stop 0) -->
+  <header id="intro" class="caption-block">
+    <span class="intro__kicker">Dedicated Power Program</span>
+    <h1 class="intro__title">The System That<br>Powers Your Build</h1>
+    <p class="intro__lead">Scroll to travel the network — or click any node to dive in and see how it keeps a data center alive.</p>
+  </header>
+
+  <!-- Tour caption (scroll stops 1+) -->
+  <div id="caption" class="caption-block">
+    <span class="caption__num"></span>
+    <h2 class="caption__title"></h2>
+    <p class="caption__desc"></p>
+  </div>
+
+  <!-- Scroll hint -->
+  <div id="scrollHint"><span></span>Scroll</div>
+
+  <!-- Focus scrim + info panel (click-to-dive) -->
+  <div id="scrim"></div>
+  <aside id="infoPanel">
+    <button id="infoClose" aria-label="Close">×</button>
+    <span id="infoCat" class="info__cat"></span>
+    <h2 id="infoTitle" class="info__title"></h2>
+    <p id="infoDesc" class="info__desc"></p>
+    <ul id="infoStats" class="info__stats"></ul>
+    <button id="infoCta" class="info__cta">Talk to us about this</button>
+  </aside>
+
+  <!-- Contact modal -->
+  <div id="modal" class="modal">
+    <div class="modal__box">
+      <button class="modal__close" id="modalClose">×</button>
+      <h3>Ready to build?</h3>
+      <p>Tell us about your load, timeline and site — we'll come back with a power plan built around it.</p>
+      <form id="contactForm">
+        <input type="text" placeholder="Full name" required />
+        <input type="email" placeholder="Work email" required />
+        <input type="text" placeholder="Company" />
+        <textarea rows="3" placeholder="About your project"></textarea>
+        <button type="submit">Send</button>
+        <span id="formNote">Thanks — we'll be in touch shortly.</span>
+      </form>
+    </div>
+  </div>
+
+  <footer id="footer">
+    <span>© 2026 Volta Grid — concept build</span>
+    <span>Scroll through 5 districts · click any node to dive in</span>
+  </footer>
+
+  <!-- Tall spacer that drives the scroll journey -->
+  <div id="scrollSpace"></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
